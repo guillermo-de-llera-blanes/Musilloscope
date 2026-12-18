@@ -23,8 +23,12 @@ jobs:
         os: [macos-latest, ubuntu-24.04, windows-2022]
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      # Fetch submodules without --depth: the nested LuaJIT submodule is served
+      # from luajit.org over dumb HTTP, which cannot do shallow clones.
+      - name: Fetch submodules
+        shell: bash
+        run: git submodule update --init --recursive
 
       - name: Set platform variables
         shell: bash
