@@ -27,7 +27,8 @@ platform_build() {
 
   if [ "$OS" = "mac" ]; then
     cd "$ROOT/Builds/$PLUGIN/MacOSX"
-    xcodebuild -configuration Release -parallelizeTargets -jobs $(sysctl -n hw.logicalcpu) || exit 1
+    # MAC_XCODE_FLAGS lets CI without signing certificates override the identity.
+    xcodebuild -configuration Release -parallelizeTargets -jobs $(sysctl -n hw.logicalcpu) $MAC_XCODE_FLAGS || exit 1
   fi
 
   if [ "$OS" = "linux" ]; then
