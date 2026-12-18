@@ -1,0 +1,65 @@
+# Musilloscope CI: build the plugin and run unit tests on every push to main
+# and every pull request. Unlike upstream's build.yaml, this workflow does no
+# signing, packaging or publishing and needs no secrets.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set platform variables
+        shell: bash
+        run: |
+          if [[ "${{ matrix.os }}" == ubuntu* ]]; then
+            echo "OS=linux" >> $GITHUB_ENV
+            echo "CFLAGS=-mavx" >> $GITHUB_ENV
+          elif [[ "${{ matrix.os }}" == macos* ]]; then
+            echo "OS=mac" >> $GITHUB_ENV
+          else
+            echo "OS=win" >> $GITHUB_ENV
+          fi
+
+      - name: Select Xcode
+        if: runner.os == 'macOS'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest
+
+      - name: Setup NuGet
+        if: runner.os == 'Windows'
+        uses: NuGet/setup-nuget@v1.0.5
+
+      - name: Run unit tests
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source ./ci/setup-env.sh
+          source ./ci/test.sh
+
+      - name: Build plugin
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source ./ci/setup-env.sh
+          source ./ci/build.sh osci-render premium
