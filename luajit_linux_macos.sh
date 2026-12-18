@@ -62,7 +62,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   echo "Ensuring LuaJIT universal binary (x86_64 + arm64)..."
 
   # Allow caller to override; default minimum version.
-  export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-10.13}"
+  export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
   CPUs=$(sysctl -n hw.logicalcpu)
   BUILD_CONFIG="darwin|MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
   X86_STAMP=".luajit-build-x86_64.stamp"
