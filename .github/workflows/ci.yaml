@@ -71,6 +71,9 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No signing certificates in this CI: sign ad hoc instead of with
+          # the identity named in the .jucer.
+          MAC_XCODE_FLAGS: CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_STYLE=Manual
         run: |
           source ./ci/setup-env.sh
           source ./ci/build.sh osci-render premium
