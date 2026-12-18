@@ -52,6 +52,13 @@ jobs:
         if: runner.os == 'Windows'
         uses: NuGet/setup-nuget@v1.0.5
 
+      # ci/setup-env.sh unzips the Projucer download; Git Bash on the
+      # windows-2022 image no longer ships unzip.
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install unzip -y --no-progress
+
       - name: Run unit tests
         shell: bash
         env:
