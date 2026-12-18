@@ -1,6 +1,6 @@
 [submodule "modules/osci_render_core"]
 	path = modules/osci_render_core
-	url = ../../jameshball/osci_render_core.git
+	url = https://github.com/guillermo-de-llera-blanes/Musilloscope-core.git
 [submodule "modules/melatonin_blur"]
 	path = modules/melatonin_blur
 	url = https://github.com/sudara/melatonin_blur.git
@@ -23,31 +23,31 @@
 	url = https://github.com/AngusJohnson/Clipper2.git
 [submodule "modules/osci_licensing"]
 	path = modules/osci_licensing
-	url = https://github.com/jameshball/osci_licensing.git
+	url = https://github.com/guillermo-de-llera-blanes/Musilloscope_licensing.git
 	branch = main
 [submodule "modules/osci_gui"]
 	path = modules/osci_gui
-	url = git@github.com:jameshball/osci_gui.git
+	url = https://github.com/jameshball/osci_gui.git
 	branch = main
 [submodule "modules/jucewright"]
 	path = modules/jucewright
 	url = https://github.com/jameshball/jucewright.git
 [submodule "modules/osci_file_import"]
 	path = modules/osci_file_import
-	url = git@github.com:jameshball/osci_file_import.git
+	url = https://github.com/guillermo-de-llera-blanes/Musilloscope_import.git
 	branch = main
 [submodule "modules/osci_scripting"]
 	path = modules/osci_scripting
-	url = git@github.com:jameshball/osci_scripting.git
+	url = https://github.com/jameshball/osci_scripting.git
 	branch = main
 [submodule "modules/osci_audio_devices"]
 	path = modules/osci_audio_devices
-	url = git@github.com:jameshball/osci_audio_devices.git
+	url = https://github.com/jameshball/osci_audio_devices.git
 	branch = main
 [submodule "modules/osci_texture_interop"]
 	path = modules/osci_texture_interop
-	url = git@github.com:jameshball/osci_texture_interop.git
+	url = https://github.com/jameshball/osci_texture_interop.git
 	branch = main
 [submodule "modules/osci_standalone"]
 	path = modules/osci_standalone
-	url = git@github.com:jameshball/osci_standalone.git
+	url = https://github.com/jameshball/osci_standalone.git
