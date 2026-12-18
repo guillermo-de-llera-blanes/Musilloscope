@@ -31,12 +31,10 @@ CURL_OPTS=(-s -S -L)
 if [ -n "$GITHUB_TOKEN" ]; then
   CURL_OPTS+=(-H "Authorization: Bearer $GITHUB_TOKEN")
 fi
-JUCE_TAG=$(curl "${CURL_OPTS[@]}" "https://api.github.com/repos/juce-framework/JUCE/releases/latest" | grep '"tag_name"' | head -1 | sed 's/.*"tag_name": *"\([^"]*\)".*/\1/' || true)
-if [ -z "$JUCE_TAG" ]; then
-  echo "Warning: Could not determine latest JUCE version from GitHub API, using fallback"
-  JUCE_TAG="8.0.12"
-fi
-echo "Latest JUCE release: $JUCE_TAG"
+# Pinned: osci_audio_devices at the current pin uses an API removed in JUCE 9.0.5,
+# and osci_gui needs JUCE 9. Bump together with that submodule (build plan task 1.2b).
+JUCE_TAG="9.0.4"
+echo "JUCE release: $JUCE_TAG"
 if [ "$OS" = "linux" ] && [ "$(uname -m)" = "aarch64" ]; then
   curl -f -s -S -L --retry 3 --retry-delay 5 "https://github.com/juce-framework/JUCE/archive/refs/tags/$JUCE_TAG.zip" -o JUCE-source.zip
   unzip -q JUCE-source.zip
