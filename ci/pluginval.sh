@@ -1,9 +1,9 @@
 #!/bin/bash -e
 
 # pluginval validation script
-# Usage (CI):   source ./ci/pluginval.sh "osci-render"
-# Usage (CI):   source ./ci/pluginval.sh "osci-render" "osci-render (instrument)"
-# Usage (local): ROOT=$(pwd) OS=win ./ci/pluginval.sh "osci-render"
+# Usage (CI):   source ./ci/pluginval.sh "osci-render" "Musilloscope"
+# Usage (CI):   source ./ci/pluginval.sh "osci-render" "Musilloscope-Instrument"
+# Usage (local): ROOT=$(pwd) OS=win ./ci/pluginval.sh "osci-render" "Musilloscope"
 #
 # Requires: cmake, a C++ toolchain, and a previously-built plugin.
 # Optional second arg: target name (output binary name) if different from plugin name.

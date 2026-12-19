@@ -30,6 +30,11 @@ cd "$ROOT"
 # ── Defaults ─────────────────────────────────────────────────────────────
 SANITIZER=""
 PLUGINS=("osci-render")
+
+# Binary name for a .jucer project (the .jucer files keep upstream's names).
+product_name() {
+    if [[ "$1" == "sosci" ]]; then echo "Musilloscope-Scope"; else echo "Musilloscope"; fi
+}
 RUN_PLUGINVAL=false
 RUN_TESTS=false
 RUN_STANDALONE=false
@@ -366,9 +371,9 @@ find_pluginval() {
 find_vst3() {
     local PLUGIN="$1"
     if [[ "$OS_TYPE" == "Darwin" ]]; then
-        echo "$ROOT/Builds/$PLUGIN/MacOSX/build/$CONFIG/$PLUGIN.vst3"
+        echo "$ROOT/Builds/$PLUGIN/MacOSX/build/$CONFIG/$(product_name "$PLUGIN").vst3"
     elif [[ "$OS_TYPE" == "Linux" ]]; then
-        echo "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PLUGIN.vst3"
+        echo "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$(product_name "$PLUGIN").vst3"
     fi
 }
 
@@ -490,9 +495,9 @@ run_standalone() {
     local BINARY
 
     if [[ "$OS_TYPE" == "Darwin" ]]; then
-        BINARY="$ROOT/Builds/$PLUGIN/MacOSX/build/$CONFIG/$PLUGIN.app/Contents/MacOS/$PLUGIN"
+        BINARY="$ROOT/Builds/$PLUGIN/MacOSX/build/$CONFIG/$(product_name "$PLUGIN").app/Contents/MacOS/$(product_name "$PLUGIN")"
     elif [[ "$OS_TYPE" == "Linux" ]]; then
-        BINARY="$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PLUGIN"
+        BINARY="$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$(product_name "$PLUGIN")"
     fi
 
     if [[ ! -f "$BINARY" ]]; then

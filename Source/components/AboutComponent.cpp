@@ -32,11 +32,7 @@ AboutComponent::AboutComponent(const Info& info) : info(info) {
         addAndMakeVisible(btn);
     };
 
-    // Brighten Discord brand colour so its hover/contrast feels similar to the accent buttons.
-    const juce::Colour discordColour = juce::Colour::fromRGB(0x58, 0x65, 0xF2).brighter(0.4f);
     setupBtn(websiteBtn, "Website", [url = info.websiteUrl] { juce::URL(url).launchInDefaultBrowser(); }, osci::Colours::accentColor());
-    setupBtn(discordBtn, "Join Discord", [] { juce::URL("https://discord.gg/ekjpQvT68C").launchInDefaultBrowser(); }, discordColour);
-    setupBtn(privacyBtn, "Privacy & Terms", info.onPrivacyAndTerms, juce::Colours::white);
 
     auto sz = preferredSize(info);
     setSize(sz.x, sz.y);
@@ -137,13 +133,7 @@ void AboutComponent::resized() {
     logoComponent.setBounds(area.removeFromTop((int)kLogoH));
 
     auto btnRow = getLocalBounds().reduced((int)kPad).removeFromBottom((int)kBtnH);
-    int totalW = btnRow.getWidth();
-    int btnW = (int)((totalW - 2.0f * kBtnGap) / 3.0f);
-    websiteBtn.setBounds(btnRow.removeFromLeft(btnW));
-    btnRow.removeFromLeft((int)kBtnGap);
-    discordBtn.setBounds(btnRow.removeFromLeft(btnW));
-    btnRow.removeFromLeft((int)kBtnGap);
-    privacyBtn.setBounds(btnRow);
+    websiteBtn.setBounds(btnRow);
 }
 
 void AboutComponent::mouseUp(const juce::MouseEvent& event) {

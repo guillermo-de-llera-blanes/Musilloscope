@@ -3,6 +3,13 @@
 PLUGIN="$1"
 VERSION="$2"
 
+# Product (binary) names. The .jucer and Builds folders keep upstream's names.
+if [ "$PLUGIN" = "sosci" ]; then
+  PRODUCT="Musilloscope-Scope"
+else
+  PRODUCT="Musilloscope"
+fi
+
 # sosci has only one variant, so we omit the version suffix from its artifact names
 if [ "$PLUGIN" = "sosci" ]; then
   OUTPUT_NAME="$PLUGIN"
@@ -80,18 +87,18 @@ fi
 platform_build
 
 if [ "$OS" = "linux" ]; then
-  cp -r "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PLUGIN.vst3" "$ROOT/ci/bin/$PLUGIN.vst3"
-  cp -r "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PLUGIN"      "$ROOT/ci/bin/$PLUGIN"
+  cp -r "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PRODUCT.vst3" "$ROOT/ci/bin/$PRODUCT.vst3"
+  cp -r "$ROOT/Builds/$PLUGIN/LinuxMakefile/build/$PRODUCT"      "$ROOT/ci/bin/$PRODUCT"
 fi
 
 if [ "$OS" = "win" ]; then
-  cp "$ROOT/Builds/$PLUGIN/VisualStudio2022/x64/Release/Standalone Plugin/$PLUGIN.pdb" "$ROOT/bin/$OUTPUT_NAME.pdb"
+  cp "$ROOT/Builds/$PLUGIN/VisualStudio2022/x64/Release/Standalone Plugin/$PRODUCT.pdb" "$ROOT/bin/$OUTPUT_NAME.pdb"
 fi
 
 # Build instrument version (osci-render only)
 if [ "$PLUGIN" = "osci-render" ]; then
   cd "$ROOT"
-  INSTRUMENT_TARGET="$PLUGIN-instrument"
+  INSTRUMENT_TARGET="$PRODUCT-Instrument"
 
   echo "============================================="
   echo " Building instrument version..."
@@ -104,15 +111,15 @@ if [ "$PLUGIN" = "osci-render" ]; then
 
   if [ "$OS" = "mac" ]; then
     MAC_BUILD="$ROOT/Builds/$PLUGIN/MacOSX/build/Release"
-    cp -R "$MAC_BUILD/$PLUGIN.vst3"      "$EFFECT_SAVE_DIR/"
-    cp -R "$MAC_BUILD/$PLUGIN.component" "$EFFECT_SAVE_DIR/"
-    cp -R "$MAC_BUILD/$PLUGIN.app"       "$EFFECT_SAVE_DIR/"
+    cp -R "$MAC_BUILD/$PRODUCT.vst3"      "$EFFECT_SAVE_DIR/"
+    cp -R "$MAC_BUILD/$PRODUCT.component" "$EFFECT_SAVE_DIR/"
+    cp -R "$MAC_BUILD/$PRODUCT.app"       "$EFFECT_SAVE_DIR/"
   fi
 
   if [ "$OS" = "win" ]; then
     WIN_BUILD="$ROOT/Builds/$PLUGIN/VisualStudio2022/x64/Release"
-    cp -R "$WIN_BUILD/VST3/$PLUGIN.vst3"              "$EFFECT_SAVE_DIR/"
-    cp -R "$WIN_BUILD/Standalone Plugin/$PLUGIN.exe"  "$EFFECT_SAVE_DIR/"
+    cp -R "$WIN_BUILD/VST3/$PRODUCT.vst3"              "$EFFECT_SAVE_DIR/"
+    cp -R "$WIN_BUILD/Standalone Plugin/$PRODUCT.exe"  "$EFFECT_SAVE_DIR/"
   fi
 
   # Add pluginIsSynth to characteristics
@@ -123,11 +130,12 @@ if [ "$PLUGIN" = "osci-render" ]; then
 
   # Add explicit pluginName (DAW display name) and pluginCode for the instrument variant
   # pluginName keeps the user-facing "(instrument)" suffix; targetName uses hyphen for filesystem safety
-  sed_jucer 's/name="osci-render" projectType/name="osci-render" pluginName="osci-render (instrument)" pluginCode="Hh2i" projectType/'
+  sed_jucer 's/pluginName="Musilloscope"/pluginName="Musilloscope (instrument)"/'
+  sed_jucer 's/pluginCode="Msco"/pluginCode="Msci"/'
 
   # Change all targetName occurrences to produce differently-named binaries
   # Uses hyphen instead of parentheses to avoid Linux Makefile quoting issues
-  sed_jucer 's/targetName="osci-render"/targetName="osci-render-instrument"/g'
+  sed_jucer 's/targetName="Musilloscope"/targetName="Musilloscope-Instrument"/g'
 
   # Resave jucer file with instrument settings and build
   eval "$RESAVE_COMMAND"
@@ -140,15 +148,15 @@ if [ "$PLUGIN" = "osci-render" ]; then
   # Restore effect build artifacts alongside the instrument ones
   if [ "$OS" = "mac" ]; then
     MAC_BUILD="$ROOT/Builds/$PLUGIN/MacOSX/build/Release"
-    cp -R "$EFFECT_SAVE_DIR/$PLUGIN.vst3"      "$MAC_BUILD/"
-    cp -R "$EFFECT_SAVE_DIR/$PLUGIN.component" "$MAC_BUILD/"
-    cp -R "$EFFECT_SAVE_DIR/$PLUGIN.app"       "$MAC_BUILD/"
+    cp -R "$EFFECT_SAVE_DIR/$PRODUCT.vst3"      "$MAC_BUILD/"
+    cp -R "$EFFECT_SAVE_DIR/$PRODUCT.component" "$MAC_BUILD/"
+    cp -R "$EFFECT_SAVE_DIR/$PRODUCT.app"       "$MAC_BUILD/"
   fi
 
   if [ "$OS" = "win" ]; then
     WIN_BUILD="$ROOT/Builds/$PLUGIN/VisualStudio2022/x64/Release"
-    cp -R "$EFFECT_SAVE_DIR/$PLUGIN.vst3"             "$WIN_BUILD/VST3/"
-    cp -R "$EFFECT_SAVE_DIR/$PLUGIN.exe"              "$WIN_BUILD/Standalone Plugin/"
+    cp -R "$EFFECT_SAVE_DIR/$PRODUCT.vst3"             "$WIN_BUILD/VST3/"
+    cp -R "$EFFECT_SAVE_DIR/$PRODUCT.exe"              "$WIN_BUILD/Standalone Plugin/"
   fi
 fi
 
@@ -158,10 +166,10 @@ if [ "$OS" = "linux" ]; then
   cd "$ROOT/ci/bin"
 
   if [ "$PLUGIN" = "osci-render" ]; then
-    INSTRUMENT_TARGET="$PLUGIN-instrument"
-    zip -r "${OUTPUT_NAME}.zip" "$PLUGIN" "$PLUGIN.vst3" "$INSTRUMENT_TARGET.vst3"
+    INSTRUMENT_TARGET="$PRODUCT-Instrument"
+    zip -r "${OUTPUT_NAME}.zip" "$PRODUCT" "$PRODUCT.vst3" "$INSTRUMENT_TARGET.vst3"
   else
-    zip -r "${OUTPUT_NAME}.zip" "$PLUGIN" "$PLUGIN.vst3"
+    zip -r "${OUTPUT_NAME}.zip" "$PRODUCT" "$PRODUCT.vst3"
   fi
   cp "${OUTPUT_NAME}.zip" "$ROOT/bin"
 fi

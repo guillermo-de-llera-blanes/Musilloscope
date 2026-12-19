@@ -19,13 +19,9 @@ and branding usage.
 
 ## Where branding assets live
 
-Branding assets (logos/wordmarks) are kept alongside other assets in:
-
-- [Resources/images](Resources/images)
-- [Resources/svg](Resources/svg)
-- [images](images)
-
-See the per-directory notices in those folders for which files are considered branding assets.
+Musilloscope has removed the osci-render and sosci logos from `Resources/` and replaced them
+with its own artwork. Upstream branding remains only in README screenshots in [images](images);
+see the notice in that folder. See [NOTICE](NOTICE) for how Musilloscope relates to osci-render.
 
 ## Forks and redistributions
 

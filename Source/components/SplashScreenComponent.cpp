@@ -3,7 +3,7 @@
 #include <array>
 
 SplashScreenComponent::SplashScreenComponent() {
-    setOverlayTitle("Upgrade to osci-render Premium");
+    setOverlayTitle("Upgrade to Musilloscope Premium");
     const auto subtitleFont = juce::Font(17.0f, juce::Font::plain);
 
     configureLabel(subtitleLabel, subtitleFont, juce::Justification::centred);
