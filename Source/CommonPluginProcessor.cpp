@@ -18,8 +18,11 @@ namespace
 {
     osci::LicenseManager::Config makeLicenseManagerConfig() {
         osci::LicenseManager::Config config;
-        const juce::String pluginName (JucePlugin_Name);
-        config.productSlug = pluginName.equalsIgnoreCase ("sosci") ? "sosci" : "osci-render";
+#if defined (SOSCI)
+        config.productSlug = "musilloscope-scope";
+#else
+        config.productSlug = "musilloscope";
+#endif
         return config;
     }
 }
@@ -150,8 +153,11 @@ CommonAudioProcessor::CommonAudioProcessor(const BusesProperties& busesPropertie
 
 juce::String CommonAudioProcessor::getProductSlug() const
 {
-    const juce::String pluginName (JucePlugin_Name);
-    return pluginName.equalsIgnoreCase ("sosci") ? "sosci" : "osci-render";
+#if defined (SOSCI)
+    return "musilloscope-scope";
+#else
+    return "musilloscope";
+#endif
 }
 
 int CommonAudioProcessor::getNumRecentProjectFiles() const
@@ -730,7 +736,7 @@ bool CommonAudioProcessor::programCrashedAndUserWantsToReset() {
                     juce::Component dialogOwner;
                     dialogOwner.setLookAndFeel(&PluginLookAndFeel::getSharedInstance());
 
-                    juce::String message = "It appears that " + juce::String(ProjectInfo::projectName) + " did not close properly during your last session. This may indicate a problem with your project or session.";
+                    juce::String message = "It appears that " + juce::String(JucePlugin_Name) + " did not close properly during your last session. This may indicate a problem with your project or session.";
                     bool userPressedReset = juce::AlertWindow::showOkCancelBox(
                         juce::AlertWindow::WarningIcon,
                         "Possible Crash Detected",

@@ -137,9 +137,8 @@ void OpenFileComponent::populate()
 {
     addExample(textCat, "helloworld.txt", "Hello World", BinaryData::helloworld_txt, BinaryData::helloworld_txtSize, BinaryData::hello_svg, BinaryData::hello_svgSize);
     addExample(textCat, "greek.txt", "Greek", BinaryData::greek_txt, BinaryData::greek_txtSize, BinaryData::greek_svg, BinaryData::greek_svgSize);
-    addExample(textCat, "osci-render.txt", "osci-render", BinaryData::oscirender_txt, BinaryData::oscirender_txtSize, BinaryData::osci_svg, BinaryData::osci_svgSize);
+    addExample(textCat, "musilloscope.txt", "Musilloscope", BinaryData::musilloscope_txt, BinaryData::musilloscope_txtSize, BinaryData::osci_svg, BinaryData::osci_svgSize);
     addExample(textCat, "paperclip.txt", "Paperclip", BinaryData::paperclip_txt, BinaryData::paperclip_txtSize, BinaryData::greek_svg, BinaryData::greek_svgSize);
-    addExample(textCat, "sosci.txt", "sosci", BinaryData::sosci_txt, BinaryData::sosci_txtSize, BinaryData::greek_svg, BinaryData::greek_svgSize);
     
 
     addExample(luaCat, "spiral.lua", "Spiral", BinaryData::spiral_lua, BinaryData::spiral_luaSize, BinaryData::swirl_svg, BinaryData::swirl_svgSize);

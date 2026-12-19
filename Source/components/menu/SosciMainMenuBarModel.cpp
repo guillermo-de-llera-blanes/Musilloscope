@@ -23,13 +23,8 @@ void SosciMainMenuBarModel::resetMenuItems() {
     const int audioMenu     = 4;
     const int interfaceMenu = 5;
 
-    std::vector<std::tuple<juce::String, const void*, int>> examples = {
-        {"default.sosci", BinaryData::default_sosci, BinaryData::default_sosciSize},
-        {"clean.sosci", BinaryData::clean_sosci, BinaryData::clean_sosciSize},
-        {"vector_display.sosci", BinaryData::vector_display_sosci, BinaryData::vector_display_sosciSize},
-        {"real_oscilloscope.sosci", BinaryData::real_oscilloscope_sosci, BinaryData::real_oscilloscope_sosciSize},
-        {"rainbow.sosci", BinaryData::rainbow_sosci, BinaryData::rainbow_sosciSize},
-    };
+    // Upstream's example presets are not shipped (build plan task 1.5). Add Musilloscope's own here.
+    std::vector<std::tuple<juce::String, const void*, int>> examples;
 
     // This is a hack - ideally I would improve the MainMenuBarModel class to allow for submenus
     customMenuLogic = [this, examples, fileMenu, videoMenu](juce::PopupMenu& menu, int topLevelMenuIndex) {
@@ -50,7 +45,9 @@ void SosciMainMenuBarModel::resetMenuItems() {
             submenu.addItem(SUBMENU_ID + i, std::get<0>(examples[i]));
         }
 
-        menu.addSubMenu("Examples", submenu);
+        if (!examples.empty()) {
+            menu.addSubMenu("Examples", submenu);
+        }
         menu.addSeparator();
     };
 
@@ -91,11 +88,11 @@ void SosciMainMenuBarModel::resetMenuItems() {
 
     addEditMenuItems(editMenu, processor);
 
-    addMenuItem(aboutMenu, "About sosci", [&]() {
+    addMenuItem(aboutMenu, "About Musilloscope Scope", [&]() {
         AboutComponent::Info aboutInfo;
         aboutInfo.imageData = BinaryData::sosci_logo_png;
         aboutInfo.imageSize = BinaryData::sosci_logo_pngSize;
-        aboutInfo.productName = ProjectInfo::projectName;
+        aboutInfo.productName = JucePlugin_Name;
         aboutInfo.companyName = ProjectInfo::companyName;
         aboutInfo.versionString = ProjectInfo::versionString;
 #if OSCI_PREMIUM
@@ -111,9 +108,9 @@ void SosciMainMenuBarModel::resetMenuItems() {
             editor.refreshBetaUpdatesButton();
             editor.resized();
         };
-        aboutInfo.websiteUrl = "https://osci-render.com";
-        aboutInfo.onPrivacyAndTerms = [this] { editor.openPrivacyAndTerms(); };
+        aboutInfo.websiteUrl = "https://github.com/guillermo-de-llera-blanes/Musilloscope";
         aboutInfo.credits = {
+            { "James H Ball",   "Author of sosci, which Musilloscope Scope is based on" },
             { "Neil Thapen",    "Allowing adaptation of the brilliant dood.al/oscilloscope" },
             { "Kevin Kripper",  "Guiding much of the features and development of sosci" },
             { "DJ_Level_3",     "Testing throughout and helping add features" },

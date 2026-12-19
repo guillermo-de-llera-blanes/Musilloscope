@@ -1220,7 +1220,7 @@ void OscirenderAudioProcessor::setStateInformation(const void* data, int sizeInB
                 osci::showOverlayMessageOrAlert(
                     editor.getComponent(),
                     "Premium Project",
-                    "This project was saved with the premium version of osci-render. "
+                    "This project was saved with the premium version of Musilloscope. "
                     "Some features (global LFOs, envelopes, random/sidechain modulation, "
                     "glide, legato, and premium effects) will not be available.",
                     osci::ErrorOverlay::Icon::None,

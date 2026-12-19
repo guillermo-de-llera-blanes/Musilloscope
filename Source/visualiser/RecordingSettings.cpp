@@ -227,7 +227,7 @@ RecordingSettings::RecordingSettings(RecordingParameters& ps, VisualiserParamete
     addAndMakeVisible(recordVideoWarning);
     addAndMakeVisible(sosciLink);
 
-    recordVideoWarning.setText("Recording video is only available in osci-render premium or sosci.");
+    recordVideoWarning.setText("Recording video is only available in Musilloscope premium or Musilloscope Scope.");
     recordVideoWarning.setJustification(juce::Justification::centred);
     recordVideoWarning.setColour(juce::TextEditor::textColourId, osci::Colours::accentColor());
     recordVideoWarning.setMultiLine(true);

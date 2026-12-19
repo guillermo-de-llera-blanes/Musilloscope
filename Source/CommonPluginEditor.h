@@ -88,7 +88,7 @@ public:
         audioProcessor.applicationFolder.getChildFile(audioProcessor.ffmpegFileName),
         visualiserSettings,
         recordingSettings,
-        appName == "sosci"
+        appName == "Musilloscope Scope"
     };
 
     osci::VolumeComponent volume{

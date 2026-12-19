@@ -64,7 +64,7 @@ void MainMenuBarModel::addDiagnosticsMenuItems(int topLevelMenuIndex, CommonAudi
 }
 
 void MainMenuBarModel::addSupportMenuItems(int topLevelMenuIndex, CommonAudioProcessor& processor, CommonPluginEditor& editor) {
-    addMenuItem(topLevelMenuIndex, "License and Updates...", [&editor] { editor.openLicenseAndUpdates(); });
+    juce::ignoreUnused(editor);
     addDiagnosticsMenuItems(topLevelMenuIndex, processor);
 }
 

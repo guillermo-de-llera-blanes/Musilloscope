@@ -179,7 +179,7 @@ public:
 #if JUCE_MAC
         .getChildFile("Application Support")
 #endif
-        .getChildFile("osci-render");
+        .getChildFile("Musilloscope");
     
     juce::String ffmpegFileName =
 #if JUCE_WINDOWS

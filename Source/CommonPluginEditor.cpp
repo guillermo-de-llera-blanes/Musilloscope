@@ -681,7 +681,7 @@ void CommonPluginEditor::resetToDefault() {
     juce::StandaloneFilterWindow* window = findParentComponentOfClass<juce::StandaloneFilterWindow>();
     if (window != nullptr) {
         window->resetToDefaultState();
-        window->setName(ProjectInfo::projectName);
+        window->setName(JucePlugin_Name);
     }
 }
 

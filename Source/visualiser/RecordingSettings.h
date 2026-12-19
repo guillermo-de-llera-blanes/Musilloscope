@@ -120,7 +120,7 @@ public:
 
     juce::String getCustomTextureOutputName() {
         if (parameters.customTextureOutputName.isEmpty()) {
-            parameters.customTextureOutputName = "osci-render - " + juce::String(juce::Time::getCurrentTime().toMilliseconds());
+            parameters.customTextureOutputName = juce::String(JucePlugin_Name) + " - " + juce::String(juce::Time::getCurrentTime().toMilliseconds());
         }
         return parameters.customTextureOutputName;
     }
@@ -182,7 +182,7 @@ private:
 
 #if !OSCI_PREMIUM
     osci::TextEditor recordVideoWarning{"recordVideoWarning"};
-    juce::HyperlinkButton sosciLink{"Purchase here", juce::URL("https://osci-render.com/#purchase")};
+    juce::HyperlinkButton sosciLink{"Purchase here", juce::URL("https://github.com/guillermo-de-llera-blanes/Musilloscope")};
 #endif
 
     juce::Label compressionPresetLabel{"Compression Speed", "Compression Speed"};

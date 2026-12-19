@@ -162,11 +162,11 @@ void OsciMainMenuBarModel::resetMenuItems() {
 
     addEditMenuItems(editMenu, audioProcessor);
 
-    addMenuItem(aboutMenu, "About osci-render", [this] {
+    addMenuItem(aboutMenu, "About Musilloscope", [this] {
         AboutComponent::Info aboutInfo;
         aboutInfo.imageData = BinaryData::logo_png;
         aboutInfo.imageSize = BinaryData::logo_pngSize;
-        aboutInfo.productName = ProjectInfo::projectName;
+        aboutInfo.productName = JucePlugin_Name;
         aboutInfo.companyName = ProjectInfo::companyName;
         aboutInfo.versionString = ProjectInfo::versionString;
 #if OSCI_PREMIUM
@@ -182,9 +182,9 @@ void OsciMainMenuBarModel::resetMenuItems() {
             editor.refreshBetaUpdatesButton();
             editor.resized();
         };
-        aboutInfo.websiteUrl = "https://osci-render.com";
-        aboutInfo.onPrivacyAndTerms = [this] { editor.openPrivacyAndTerms(); };
+        aboutInfo.websiteUrl = "https://github.com/guillermo-de-llera-blanes/Musilloscope";
         aboutInfo.credits = {
+            { "James H Ball",        "Author of osci-render, which Musilloscope is based on" },
             { "DJ_Level_3",          "Contributed several features to osci-render" },
             { "Anthony Hall",        "Added many new effects, and improved existing ones" },
             { "BUS ERROR Collective", "Provided source code for the Hilligoss encoder" },
@@ -201,7 +201,7 @@ void OsciMainMenuBarModel::resetMenuItems() {
     });
 
 #if !OSCI_PREMIUM
-    addMenuItem(aboutMenu, "Purchase osci-render premium!", [this] {
+    addMenuItem(aboutMenu, "Purchase Musilloscope premium!", [this] {
         editor.showPremiumSplashScreen();
     });
 #endif

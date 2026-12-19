@@ -365,6 +365,6 @@ void LuaDocumentationComponent::buildDocumentation() {
         "\xe2\x80\xa2 For MIDI instruments, use midi_note and frequency to change pitch, velocity for dynamics, and envelope for amplitude shaping."));
 
     addSpacer(12);
-    addBody("osci-render uses LuaJIT (Lua 5.1). For the full Lua language reference, see:");
+    addBody("Musilloscope uses LuaJIT (Lua 5.1). For the full Lua language reference, see:");
     addLink("Lua 5.1 Reference Manual", juce::URL("https://www.lua.org/manual/5.1/"));
 }

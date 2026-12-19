@@ -4,12 +4,12 @@
 
 namespace osci {
     inline LinuxInstallManifest linuxInstallManifest (juce::StringRef product) {
-        if (juce::String (product) == "sosci") {
-            return { "sosci", "sosci", "sosci", { "sosci.vst3" }, {}, "AudioVideo;Audio;" };
+        if (juce::String (product) == "musilloscope-scope") {
+            return { "musilloscope-scope", "Musilloscope Scope", "Musilloscope-Scope", { "Musilloscope-Scope.vst3" }, {}, "AudioVideo;Audio;" };
         }
 
-        return { "osci-render", "osci-render", "osci-render",
-                 { "osci-render.vst3" }, { "osci-render-instrument.vst3" }, "AudioVideo;Audio;" };
+        return { "musilloscope", "Musilloscope", "Musilloscope",
+                 { "Musilloscope.vst3" }, { "Musilloscope-Instrument.vst3" }, "AudioVideo;Audio;" };
     }
 
     inline juce::MemoryBlock linuxProductIconPng() {

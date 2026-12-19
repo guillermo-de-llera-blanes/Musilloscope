@@ -44,7 +44,7 @@ void OscirenderAudioProcessorEditor::registerFileRemovedCallback() {
     });
 }
 
-OscirenderAudioProcessorEditor::OscirenderAudioProcessorEditor(OscirenderAudioProcessor& p) : CommonPluginEditor(p, "osci-render", "osci", 1100, 770), audioProcessor(p), collapseButton("Collapse", juce::Colours::white, juce::Colours::white, juce::Colours::white) {
+OscirenderAudioProcessorEditor::OscirenderAudioProcessorEditor(OscirenderAudioProcessor& p) : CommonPluginEditor(p, "Musilloscope", "osci", 1100, 770), audioProcessor(p), collapseButton("Collapse", juce::Colours::white, juce::Colours::white, juce::Colours::white) {
     // Create timeline controllers for osci-render
     animationTimelineController = std::make_shared<AnimationTimelineController>(audioProcessor);
     audioTimelineController = std::make_shared<OscirenderAudioTimelineController>(audioProcessor);
@@ -954,7 +954,7 @@ void OscirenderAudioProcessorEditor::showPremiumSplashScreen() {
 
     auto splash = std::make_unique<SplashScreenComponent>();
     splash->onUpgradeClicked = [] {
-        juce::URL("https://osci-render.com/#purchase").launchInDefaultBrowser();
+        juce::URL("https://github.com/guillermo-de-llera-blanes/Musilloscope").launchInDefaultBrowser();
     };
     showOverlay(std::move(splash));
 #endif

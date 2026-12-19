@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "InstallFlowHelpers.h"
 
 namespace osci {
 
@@ -13,21 +14,20 @@ inline ProductUpdateConfig makeProductUpdateConfig (std::function<void()> onUpda
     config.compiledVariant = "free";
 #endif
 #if defined (SOSCI)
-    config.productSlug = "sosci";
-    config.productName = "sosci";
+    config.productSlug = "musilloscope-scope";
+    config.productName = "Musilloscope Scope";
     config.productIcon = juce::ImageFileFormat::loadFrom (BinaryData::sosci_mac_saturated_png,
                                                           static_cast<size_t> (BinaryData::sosci_mac_saturated_pngSize));
     config.linuxIconPng = { BinaryData::sosci_mac_saturated_png,
                             static_cast<size_t> (BinaryData::sosci_mac_saturated_pngSize) };
-    config.linuxInstallManifest = { "sosci", "sosci", "sosci", { "sosci.vst3" }, {}, "AudioVideo;Audio;" };
+    config.linuxInstallManifest = linuxInstallManifest ("musilloscope-scope");
 #else
-    config.productSlug = "osci-render";
-    config.productName = "osci-render";
+    config.productSlug = "musilloscope";
+    config.productName = "Musilloscope";
     config.productIcon = juce::ImageFileFormat::loadFrom (BinaryData::osci_mac_png,
                                                           static_cast<size_t> (BinaryData::osci_mac_pngSize));
     config.linuxIconPng = { BinaryData::osci_mac_png, static_cast<size_t> (BinaryData::osci_mac_pngSize) };
-    config.linuxInstallManifest = { "osci-render", "osci-render", "osci-render",
-                                    { "osci-render.vst3" }, { "osci-render-instrument.vst3" }, "AudioVideo;Audio;" };
+    config.linuxInstallManifest = linuxInstallManifest ("musilloscope");
     config.hasFreeFallback = true;
 #endif
     config.copyIconSvg = juce::String::createStringFromData (BinaryData::copy_svg, BinaryData::copy_svgSize);

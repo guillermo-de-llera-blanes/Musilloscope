@@ -40,7 +40,7 @@ private:
     Info info;
     juce::Image logo;
     juce::ImageComponent logoComponent;
-    juce::TextButton websiteBtn, discordBtn, privacyBtn;
+    juce::TextButton websiteBtn;
     juce::Rectangle<float> versionStatusBounds;
     juce::String betaUnlockMessage;
     int betaUnlockClicks = 0;
